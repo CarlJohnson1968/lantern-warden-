@@ -43,15 +43,15 @@ public class LanternWardenModel extends EntityModel<LivingEntityRenderState> {
 
         root.addChild("cloak",
                 ModelPartBuilder.create().uv(0, 0).cuboid(-6.0F, 0.0F, -3.5F, 12.0F, 26.0F, 7.0F),
-                ModelTransform.pivot(0.0F, -2.0F, 0.0F));
+                ModelTransform.origin(0.0F, -2.0F, 0.0F));
 
         root.addChild("shoulders",
                 ModelPartBuilder.create().uv(0, 33).cuboid(-8.0F, 0.0F, -3.0F, 16.0F, 8.0F, 6.0F),
-                ModelTransform.pivot(0.0F, -10.0F, 0.0F));
+                ModelTransform.origin(0.0F, -10.0F, 0.0F));
 
         root.addChild("neck",
                 ModelPartBuilder.create().uv(0, 47).cuboid(-1.5F, 0.0F, -1.5F, 3.0F, 8.0F, 3.0F),
-                ModelTransform.pivot(0.0F, -18.0F, 0.0F));
+                ModelTransform.origin(0.0F, -18.0F, 0.0F));
 
         root.addChild("head",
                 ModelPartBuilder.create()
@@ -59,19 +59,19 @@ public class LanternWardenModel extends EntityModel<LivingEntityRenderState> {
                         .uv(64, 0).cuboid(-3.5F, -13.0F, -3.5F, 7.0F, 10.0F, 7.0F)
                         .uv(64, 29).cuboid(-4.5F, -16.0F, -4.5F, 9.0F, 3.0F, 9.0F)
                         .uv(100, 17).cuboid(-1.0F, -19.0F, -1.0F, 2.0F, 3.0F, 2.0F),
-                ModelTransform.pivot(0.0F, -18.0F, 0.0F));
+                ModelTransform.origin(0.0F, -18.0F, 0.0F));
 
         root.addChild("left_arm",
                 ModelPartBuilder.create().uv(96, 40).cuboid(-1.0F, 0.0F, -1.0F, 2.0F, 22.0F, 2.0F),
-                ModelTransform.pivot(-9.0F, -9.0F, 0.0F));
+                ModelTransform.origin(-9.0F, -9.0F, 0.0F));
 
         root.addChild("right_arm",
                 ModelPartBuilder.create().uv(104, 40).cuboid(-1.0F, 0.0F, -1.0F, 2.0F, 22.0F, 2.0F),
-                ModelTransform.pivot(9.0F, -9.0F, 0.0F));
+                ModelTransform.origin(9.0F, -9.0F, 0.0F));
 
         ModelPartData pole = root.addChild("pole",
                 ModelPartBuilder.create().uv(112, 0).cuboid(-1.0F, -36.0F, -1.0F, 2.0F, 60.0F, 2.0F),
-                ModelTransform.pivot(-10.0F, 0.0F, -12.0F));
+                ModelTransform.origin(-10.0F, 0.0F, -12.0F));
 
         pole.addChild("hook",
                 ModelPartBuilder.create().uv(64, 41).cuboid(-1.0F, -38.0F, -1.0F, 2.0F, 2.0F, 6.0F),
@@ -89,8 +89,8 @@ public class LanternWardenModel extends EntityModel<LivingEntityRenderState> {
         super.setAngles(state);
 
         float t = state.age * 0.06F;
-        float walk = state.limbFrequency * 0.5F;
-        float amp = Math.min(1.0F, state.limbAmplitudeMultiplier * 2.0F);
+        float walk = state.limbSwingAnimationProgress * 0.5F;
+        float amp = Math.min(1.0F, state.limbSwingAmplitude * 2.0F);
 
         this.head.yaw = state.relativeHeadYaw * RAD * 0.6F;
         this.head.pitch = state.pitch * RAD * 0.5F;
