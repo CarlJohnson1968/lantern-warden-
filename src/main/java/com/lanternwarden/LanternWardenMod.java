@@ -13,6 +13,7 @@ public class LanternWardenMod implements ModInitializer {
         ModEntities.register();
         ModItems.register();
         ModCommands.register();
+        CloakEffects.register();
         LOGGER.info("The Lantern Warden walks the fog.");
     }
 }
