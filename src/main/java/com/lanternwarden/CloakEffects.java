@@ -16,24 +16,29 @@ public final class CloakEffects {
             if (server.getTicks() % 5 != 0) {
                 return;
             }
-            for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-                if (player.isSpectator() || player.isSneaking()
-                        || !player.getEquippedStack(EquipmentSlot.CHEST).isOf(ModItems.WARDEN_CLOAK)) {
-                    continue;
-                }
-                ServerWorld world = player.getServerWorld();
-                double yaw = Math.toRadians(player.getYaw());
-                double backX = Math.sin(yaw) * 0.4D;
-                double backZ = -Math.cos(yaw) * 0.4D;
-                double x = player.getX() + backX;
-                double y = player.getY() + 0.9D;
-                double z = player.getZ() + backZ;
-
-                world.spawnParticles(ParticleTypes.WHITE_ASH, x, y, z, 2, 0.25D, 0.45D, 0.25D, 0.0D);
-                if (player.getRandom().nextInt(3) == 0) {
-                    world.spawnParticles(ParticleTypes.SMALL_FLAME, x, y - 0.2D, z, 1, 0.15D, 0.3D, 0.15D, 0.004D);
+            for (ServerWorld world : server.getWorlds()) {
+                for (ServerPlayerEntity player : world.getPlayers()) {
+                    spawnTrail(world, player);
                 }
             }
         });
+    }
+
+    private static void spawnTrail(ServerWorld world, ServerPlayerEntity player) {
+        if (player.isSpectator() || player.isSneaking()
+                || !player.getEquippedStack(EquipmentSlot.CHEST).isOf(ModItems.WARDEN_CLOAK)) {
+            return;
+        }
+        double yaw = Math.toRadians(player.getYaw());
+        double backX = Math.sin(yaw) * 0.4D;
+        double backZ = -Math.cos(yaw) * 0.4D;
+        double x = player.getX() + backX;
+        double y = player.getY() + 0.9D;
+        double z = player.getZ() + backZ;
+
+        world.spawnParticles(ParticleTypes.WHITE_ASH, x, y, z, 2, 0.25D, 0.45D, 0.25D, 0.0D);
+        if (player.getRandom().nextInt(3) == 0) {
+            world.spawnParticles(ParticleTypes.SMALL_FLAME, x, y - 0.2D, z, 1, 0.15D, 0.3D, 0.15D, 0.004D);
+        }
     }
 }
