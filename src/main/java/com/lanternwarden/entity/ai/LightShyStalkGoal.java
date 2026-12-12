@@ -19,7 +19,8 @@ import java.util.EnumSet;
 public class LightShyStalkGoal extends Goal {
     private static final int PATIENCE_TICKS = 140;
     private static final int BOLD_TICKS = 100;
-    private static final double HOLD_DISTANCE_SQ = 9.0D * 9.0D;
+    private static final double HOLD_BLOCKS = 7.0D;
+    private static final double MIN_BLOCKS = 3.0D;
 
     private final LanternWardenEntity mob;
     private int repathCooldown;
@@ -36,7 +37,7 @@ public class LightShyStalkGoal extends Goal {
                 && target.isAlive()
                 && this.mob.boldTicks <= 0
                 && holdsLight(target)
-                && this.mob.squaredDistanceTo(target) > 3.0D * 3.0D;
+                && this.mob.squaredDistanceTo(target) > sq(MIN_BLOCKS * this.mob.getScale());
     }
 
     @Override
@@ -68,7 +69,7 @@ public class LightShyStalkGoal extends Goal {
 
         this.mob.getLookControl().lookAt(target, 30.0F, 30.0F);
 
-        if (this.mob.squaredDistanceTo(target) > HOLD_DISTANCE_SQ) {
+        if (this.mob.squaredDistanceTo(target) > sq(HOLD_BLOCKS * this.mob.getScale())) {
             if (--this.repathCooldown <= 0) {
                 this.repathCooldown = 10;
                 this.mob.getNavigation().startMovingTo(target, 0.7D);
@@ -89,6 +90,10 @@ public class LightShyStalkGoal extends Goal {
             this.mob.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, BOLD_TICKS, 1));
             this.mob.playSound(SoundEvents.BLOCK_BELL_USE, 1.4F, 0.5F);
         }
+    }
+
+    private static double sq(double v) {
+        return v * v;
     }
 
     private static boolean holdsLight(LivingEntity entity) {

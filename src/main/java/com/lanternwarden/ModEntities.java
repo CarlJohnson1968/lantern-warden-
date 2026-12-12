@@ -26,7 +26,7 @@ public final class ModEntities {
             EntityType.Builder.create(LanternWardenEntity::new, SpawnGroup.MONSTER)
                     .dimensions(0.9F, 3.8F)
                     .eyeHeight(3.4F)
-                    .maxTrackingRange(10)
+                    .maxTrackingRange(16)
                     .build(LANTERN_WARDEN_KEY)
     );
 
@@ -55,7 +55,7 @@ public final class ModEntities {
                 ),
                 SpawnGroup.MONSTER,
                 LANTERN_WARDEN,
-                3, 1, 1
+                2, 1, 1
         );
     }
 }

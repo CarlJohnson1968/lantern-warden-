@@ -12,6 +12,7 @@ public class LanternWardenMod implements ModInitializer {
     public void onInitialize() {
         ModEntities.register();
         ModItems.register();
+        ModCommands.register();
         LOGGER.info("The Lantern Warden walks the fog.");
     }
 }
