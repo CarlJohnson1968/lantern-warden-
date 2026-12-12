@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "lanternwarden:item/warden_cloak"
+  }
+}

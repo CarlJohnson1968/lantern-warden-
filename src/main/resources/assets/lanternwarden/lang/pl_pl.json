@@ -1,4 +1,5 @@
 {
   "entity.lanternwarden.lantern_warden": "Strażnik Latarni",
-  "item.lanternwarden.lantern_warden_spawn_egg": "Jajo przyzywające: Strażnik Latarni"
+  "item.lanternwarden.lantern_warden_spawn_egg": "Jajo przyzywające: Strażnik Latarni",
+  "item.lanternwarden.warden_cloak": "Płaszcz Strażnika Latarni"
 }

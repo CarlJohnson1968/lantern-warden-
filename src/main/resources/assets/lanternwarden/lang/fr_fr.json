@@ -1,4 +1,5 @@
 {
   "entity.lanternwarden.lantern_warden": "Gardien de la lanterne",
-  "item.lanternwarden.lantern_warden_spawn_egg": "Œuf d'apparition de Gardien de la lanterne"
+  "item.lanternwarden.lantern_warden_spawn_egg": "Œuf d'apparition de Gardien de la lanterne",
+  "item.lanternwarden.warden_cloak": "Cape du Gardien de la lanterne"
 }

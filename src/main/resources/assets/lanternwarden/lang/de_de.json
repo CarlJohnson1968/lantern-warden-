@@ -1,4 +1,5 @@
 {
   "entity.lanternwarden.lantern_warden": "Laternenwächter",
-  "item.lanternwarden.lantern_warden_spawn_egg": "Laternenwächter-Spawn-Ei"
+  "item.lanternwarden.lantern_warden_spawn_egg": "Laternenwächter-Spawn-Ei",
+  "item.lanternwarden.warden_cloak": "Umhang des Laternenwächters"
 }

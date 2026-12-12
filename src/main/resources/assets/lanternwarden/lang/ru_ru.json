@@ -1,4 +1,5 @@
 {
   "entity.lanternwarden.lantern_warden": "Хранитель фонаря",
-  "item.lanternwarden.lantern_warden_spawn_egg": "Яйцо призыва: Хранитель фонаря"
+  "item.lanternwarden.lantern_warden_spawn_egg": "Яйцо призыва: Хранитель фонаря",
+  "item.lanternwarden.warden_cloak": "Плащ хранителя фонаря"
 }
