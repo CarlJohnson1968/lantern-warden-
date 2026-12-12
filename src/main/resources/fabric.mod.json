@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "lanternwarden",
+  "version": "${version}",
+  "name": "Lantern Warden",
+  "description": "A tall, silent night stalker with a burning lantern for a head. It fears torchlight, but not for long.",
+  "authors": ["You"],
+  "license": "MIT",
+  "icon": "assets/lanternwarden/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.lanternwarden.LanternWardenMod"],
+    "client": ["com.lanternwarden.client.LanternWardenClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
