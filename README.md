@@ -1,4 +1,4 @@
-# Lantern Warden (Fabric, Minecraft 1.21.11)
+# Lantern Warden Mod (Fabric, Minecraft 1.21.11)
 
 An original night-stalker mob with a burning lantern for a head.
 
