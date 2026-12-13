@@ -1,6 +1,7 @@
 package com.lanternwarden;
 
 import com.lanternwarden.entity.LanternWardenEntity;
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.server.command.CommandManager;
@@ -41,6 +42,16 @@ public final class ModCommands {
                                                     "Lantern Wardens nearby (" + count + ") are now rising to "
                                                             + (int) feet + " ft."), true);
                                             return count;
+                                        })))
+                        .then(CommandManager.literal("gamemode")
+                                .then(CommandManager.argument("enabled", BoolArgumentType.bool())
+                                        .executes(context -> {
+                                            boolean enabled = BoolArgumentType.getBool(context, "enabled");
+                                            LanternWardenEntity.forceSurvival = enabled;
+                                            context.getSource().sendFeedback(() -> Text.literal(
+                                                    "Lantern Wardens " + (enabled ? "will" : "will no longer")
+                                                            + " force Creative players into Survival."), true);
+                                            return enabled ? 1 : 0;
                                         })))));
     }
 }

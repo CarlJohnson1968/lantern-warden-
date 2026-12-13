@@ -26,16 +26,19 @@ import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.GameMode;
 import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
@@ -62,6 +65,9 @@ public class LanternWardenEntity extends HostileEntity {
     public static final double AI_MAX_SCALE = AI_MAX_HEIGHT_FEET * FEET / BASE_HEIGHT;
     public static final double HARD_MAX_SCALE = HARD_MAX_HEIGHT_FEET * FEET / BASE_HEIGHT;
 
+    /** When true, a warden that sees a Creative player for 5 seconds forces them into Survival. */
+    public static volatile boolean forceSurvival = true;
+
     private final World lwWorld;
 
     /** Ticks spent hovering at the edge of the player's light. */
@@ -74,6 +80,7 @@ public class LanternWardenEntity extends HostileEntity {
     private int loomTimer = 160;
     private int tollTimer = 300;
     private boolean watched;
+    private int survivalTimer;
     private double nearestPlayerDistance = Double.MAX_VALUE;
 
     public LanternWardenEntity(EntityType<? extends HostileEntity> type, World world) {
@@ -215,6 +222,35 @@ public class LanternWardenEntity extends HostileEntity {
         this.nearestPlayerDistance = nearest;
     }
 
+    private void enforceSurvival(ServerWorld world) {
+        if (!forceSurvival) {
+            this.survivalTimer = 0;
+            return;
+        }
+        List<PlayerEntity> creative = world.getEntitiesByClass(PlayerEntity.class,
+                this.getBoundingBox().expand(12.0D * this.getScale()),
+                p -> p.isAlive() && p.isCreative());
+        boolean seen = false;
+        for (PlayerEntity player : creative) {
+            if (player instanceof ServerPlayerEntity && this.canSee(player)) {
+                seen = true;
+                if (this.survivalTimer >= 100) {
+                    ((ServerPlayerEntity) player).changeGameMode(GameMode.SURVIVAL);
+                    ((ServerPlayerEntity) player).sendMessage(
+                            Text.literal("The Lantern Warden strips your power away."), true);
+                    this.playSound(SoundEvents.BLOCK_BELL_USE, 4.0F, 0.5F);
+                }
+            }
+        }
+        if (!seen) {
+            this.survivalTimer = 0;
+        } else if (this.survivalTimer >= 100) {
+            this.survivalTimer = 0;
+        } else {
+            this.survivalTimer += 4;
+        }
+    }
+
     private void clearLeaves(ServerWorld world) {
         Box box = this.getBoundingBox();
         int broken = 0;
@@ -286,6 +322,9 @@ public class LanternWardenEntity extends HostileEntity {
         this.updateScale();
         if (this.age % 4 == 0) {
             this.updateWatched(serverWorld);
+        }
+        if (this.age % 4 == 0) {
+            this.enforceSurvival(serverWorld);
         }
         if (this.age % 5 == 0) {
             this.clearLeaves(serverWorld);

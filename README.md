@@ -6,6 +6,7 @@ An original night-stalker mob with a burning lantern for a head.
 - Hesitates around players holding a torch or lantern, then loses patience and lunges.
 - Hits apply Darkness and Slowness. It never despawns on its own.
 - Night falls when it spawns: in the Overworld, the sky turns to night as soon as one appears.
+- Strips power: a warden that sees a Creative player for 5 seconds forces them into Survival. Toggle with `/lanternwarden gamemode false`.
 - Drops chains and, sometimes, a soul lantern.
 
 ## Build
