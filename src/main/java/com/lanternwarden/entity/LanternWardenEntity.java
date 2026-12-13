@@ -65,7 +65,7 @@ public class LanternWardenEntity extends HostileEntity {
     public static final double AI_MAX_SCALE = AI_MAX_HEIGHT_FEET * FEET / BASE_HEIGHT;
     public static final double HARD_MAX_SCALE = HARD_MAX_HEIGHT_FEET * FEET / BASE_HEIGHT;
 
-    /** When true, a warden that sees a Creative player for 5 seconds forces them into Survival. */
+    /** When true, a warden that sees a Creative player for 5 seconds forces them into Survival or Adventure at random. */
     public static volatile boolean forceSurvival = true;
 
     private final World lwWorld;
@@ -235,9 +235,12 @@ public class LanternWardenEntity extends HostileEntity {
             if (player instanceof ServerPlayerEntity && this.canSee(player)) {
                 seen = true;
                 if (this.survivalTimer >= 100) {
-                    ((ServerPlayerEntity) player).changeGameMode(GameMode.SURVIVAL);
-                    ((ServerPlayerEntity) player).sendMessage(
-                            Text.literal("The Lantern Warden strips your power away."), true);
+                    GameMode mode = this.random.nextBoolean() ? GameMode.SURVIVAL : GameMode.ADVENTURE;
+                    ((ServerPlayerEntity) player).changeGameMode(mode);
+                    ((ServerPlayerEntity) player).sendMessage(Text.literal(
+                            mode == GameMode.SURVIVAL
+                                    ? "The Lantern Warden strips your power away. (Survival)"
+                                    : "The Lantern Warden binds your hands. (Adventure)"), true);
                     this.playSound(SoundEvents.BLOCK_BELL_USE, 4.0F, 0.5F);
                 }
             }

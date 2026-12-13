@@ -50,7 +50,7 @@ public final class ModCommands {
                                             LanternWardenEntity.forceSurvival = enabled;
                                             context.getSource().sendFeedback(() -> Text.literal(
                                                     "Lantern Wardens " + (enabled ? "will" : "will no longer")
-                                                            + " force Creative players into Survival."), true);
+                                                            + " force Creative players into Survival or Adventure."), true);
                                             return enabled ? 1 : 0;
                                         })))));
     }
