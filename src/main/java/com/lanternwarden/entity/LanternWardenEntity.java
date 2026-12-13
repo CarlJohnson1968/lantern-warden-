@@ -4,6 +4,7 @@ import com.lanternwarden.entity.ai.FreezeWhenWatchedGoal;
 import com.lanternwarden.entity.ai.LightShyStalkGoal;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SpawnReason;
@@ -35,6 +36,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
 
@@ -97,6 +99,26 @@ public class LanternWardenEntity extends HostileEntity {
             return false;
         }
         return HostileEntity.canSpawnInDark(type, world, reason, pos, random);
+    }
+
+    /**
+     * The night comes with it: when a warden is spawned (natural spawn, egg or command)
+     * in the Overworld during the day, the sky turns to night.
+     */
+    @Override
+    public EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty,
+                                 SpawnReason spawnReason, EntityData entityData) {
+        EntityData result = super.initialize(world, difficulty, spawnReason, entityData);
+        if (this.lwWorld instanceof ServerWorld serverWorld && serverWorld.getRegistryKey() == World.OVERWORLD) {
+            long time = serverWorld.getTimeOfDay();
+            long timeOfDay = time % 24000L;
+            if (timeOfDay < 13000L) {
+                serverWorld.setTimeOfDay(time - timeOfDay + 13000L);
+            } else if (timeOfDay > 23000L) {
+                serverWorld.setTimeOfDay(time - timeOfDay + 24000L + 13000L);
+            }
+        }
+        return result;
     }
 
     @Override
