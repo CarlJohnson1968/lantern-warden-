@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lanternwarden",
   "version": "${version}",
-  "name": "Lantern Warden Mod",
+  "name": "Lantern Warden",
   "description": "A tall, silent night stalker with a burning lantern for a head. It fears torchlight, but not for long.",
   "authors": ["You"],
   "license": "MIT",
