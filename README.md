@@ -4,7 +4,7 @@ An original night-stalker mob with a burning lantern for a head.
 
 - Spawns at night in forests, taigas, swamps and pale gardens (max 1 per chunk).
 - Hesitates around players holding a torch or lantern, then loses patience and lunges.
-- Hits apply Darkness and Slowness. Fades away at dawn when it has no target.
+- Hits apply Darkness and Slowness. It never despawns on its own.
 - Drops chains and, sometimes, a soul lantern.
 
 ## Build

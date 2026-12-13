@@ -1,10 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/template_spawn_egg",
-    "tints": [
-      { "type": "minecraft:constant", "value": 2237742 },
-      { "type": "minecraft:constant", "value": 15904842 }
-    ]
+    "model": "lanternwarden:item/lantern_warden_spawn_egg"
   }
 }

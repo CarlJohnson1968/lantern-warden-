@@ -270,12 +270,6 @@ public class LanternWardenEntity extends HostileEntity {
         }
         this.ambience(serverWorld);
         this.particles(serverWorld);
-
-        // The fog thins at dawn and the warden slips away with it.
-        if (this.age > 200 && this.age % 100 == 0 && this.getTarget() == null
-                && serverWorld.isDay() && serverWorld.isSkyVisible(this.getBlockPos())) {
-            this.discard();
-        }
     }
 
     @Override
@@ -295,6 +289,12 @@ public class LanternWardenEntity extends HostileEntity {
                 || source.isOf(DamageTypes.FALL)
                 || source.isOf(DamageTypes.CRAMMING)
                 || super.isInvulnerableTo(world, source);
+    }
+
+    /** The warden never vanishes on its own, whether it was summoned, hatched from an egg or spawned naturally. */
+    @Override
+    public boolean canImmediatelyDespawn(double distanceSquared) {
+        return false;
     }
 
     @Override
